@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+html {
+  height: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+
+body {
+  height: 100%;
+  margin: 0;
+}
+
+:root{
+  --wisyfinance-bg: #F7FAFF;
+}
+
+* { box-sizing: border-box; }
+
+/* In @layer base so Tailwind utilities (e.g. text-white) can override color. */
+@layer base {
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+}
+
+@keyframes wisyHeroDeviceFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.wisy-hero-device-float {
+  animation: wisyHeroDeviceFloat 5.5s ease-in-out infinite;
+}
+
+/* Legal document viewer: Arabic-first reading rhythm (modal + future static pages). */
+@layer components {
+  .legal-doc-content {
+    font-size: 1.0625rem;
+    line-height: 1.9;
+    color: rgb(41 37 36);
+    text-align: right;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+
+  @media (min-width: 640px) {
+    .legal-doc-content {
+      font-size: 1.125rem;
+      line-height: 1.88;
+    }
+  }
+
+  .legal-doc-content > *:first-child {
+    margin-top: 0 !important;
+  }
+
+  .legal-doc-content p {
+    margin: 0;
+    margin-top: 1.125rem;
+  }
+
+  .legal-doc-content p:first-child {
+    margin-top: 0;
+  }
+
+  .legal-doc-content h1,
+  .legal-doc-content h2,
+  .legal-doc-content h3,
+  .legal-doc-content h4 {
+    margin: 0;
+    margin-top: 2rem;
+    margin-bottom: 0.625rem;
+    font-weight: 700;
+    line-height: 1.45;
+    color: rgb(28 25 23);
+    letter-spacing: 0;
+  }
+
+  .legal-doc-content h1:first-child,
+  .legal-doc-content h2:first-child,
+  .legal-doc-content h3:first-child {
+    margin-top: 0;
+  }
+
+  .legal-doc-content h1 {
+    font-size: 1.25rem;
+  }
+
+  .legal-doc-content h2 {
+    font-size: 1.125rem;
+  }
+
+  .legal-doc-content h3,
+  .legal-doc-content h4 {
+    font-size: 1.0625rem;
+  }
+
+  .legal-doc-content ul,
+  .legal-doc-content ol {
+    margin: 0.875rem 0 0;
+    padding-inline-start: 1.35rem;
+    padding-inline-end: 0;
+  }
+
+  .legal-doc-content li {
+    margin-top: 0.5rem;
+    line-height: 1.85;
+  }
+
+  .legal-doc-content li:first-child {
+    margin-top: 0;
+  }
+
+  .legal-doc-content a {
+    color: rgb(2 132 199);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .legal-doc-content strong {
+    font-weight: 700;
+    color: rgb(28 25 23);
+  }
+
+  .legal-doc-content blockquote {
+    margin: 1.25rem 0 0;
+    padding: 0.875rem 1rem;
+    border-inline-end: 3px solid rgb(186 230 253);
+    border-inline-start: none;
+    background: rgb(240 249 255 / 0.65);
+    border-radius: 0.5rem;
+    font-style: normal;
+  }
+
+  .legal-doc-content hr {
+    margin: 1.75rem 0 0;
+    border: 0;
+    border-top: 1px solid rgb(231 229 228);
+  }
+
+  .legal-doc-content table {
+    margin-top: 1rem;
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+    line-height: 1.65;
+  }
+
+  .legal-doc-content th,
+  .legal-doc-content td {
+    border: 1px solid rgb(214 211 209);
+    padding: 0.5rem 0.65rem;
+    text-align: right;
+    vertical-align: top;
+  }
+}

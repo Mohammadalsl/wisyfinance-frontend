@@ -1,0 +1,81 @@
+{
+  "generated_for": "WisyFinance payments frontend + WisyFinance Django API",
+  "frontend_repo": "WisyFinance payments frontend",
+  "backend_path_edited": "Django project: config/settings.py (path on the machine where edits were applied)",
+  "summary": {
+    "frontend_dev_flags_require_development_build": true,
+    "frontend_production_forces_dev_off": true,
+    "backend_debug_false_disallows_browsable_api": true,
+    "backend_production_forbids_debug_true": true,
+    "otp_dev_endpoints_require_backend_debug": true
+  },
+  "frontend_files_changed": [
+    "app/_lib/runtime.ts",
+    "app/_lib/devlog.ts",
+    "app/partner/(portal)/_components/PartnerShell.tsx",
+    "app/partner/(portal)/integration/page.tsx",
+    "app/partner/(portal)/home/page.tsx",
+    "app/partner/(portal)/webhooks/page.tsx",
+    "app/partner/(portal)/developers/page.tsx",
+    "app/trader/(portal)/contact-us/page.tsx"
+  ],
+  "backend_files_changed": [
+    "config/settings.py"
+  ],
+  "dev_only_behaviors": [
+    {
+      "name": "NEXT_PUBLIC_DEV_BYPASS_AUTH",
+      "guarded_by": "isProductionBuild && isDev && env === true"
+    },
+    {
+      "name": "Partner/trader mock portal UI",
+      "guarded_by": "devBypassEnabled; else redirect login (partner pages + PartnerShell)"
+    },
+    {
+      "name": "Dev OTP UI button",
+      "guarded_by": "devToolsUiEnabled"
+    },
+    {
+      "name": "/api/devlog",
+      "guarded_by": "NODE_ENV === development && devLogEnabled"
+    },
+    {
+      "name": "/api/debug/env",
+      "guarded_by": "NODE_ENV === development"
+    },
+    {
+      "name": "Trader dev-last-otp API",
+      "guarded_by": "settings.DEBUG (backend urlpatterns)"
+    },
+    {
+      "name": "OTP stdout",
+      "guarded_by": "settings.DEBUG (config/otp_debug.py)"
+    }
+  ],
+  "env_required_production": {
+    "frontend": [
+      "NEXT_PUBLIC_API_BASE_URL",
+      "Avoid: NEXT_PUBLIC_DEV_BYPASS_AUTH, NEXT_PUBLIC_DEBUG_TERMINAL_LOG, NEXT_PUBLIC_ENABLE_DEV_TOOLS, NEXT_PUBLIC_DEV_MODE, NEXT_PUBLIC_SHOW_DEV_TOOLS"
+    ],
+    "backend": [
+      "ENVIRONMENT=production",
+      "DEBUG=False",
+      "SECRET_KEY",
+      "DJANGO_ALLOWED_HOSTS",
+      "CORS_ALLOWED_ORIGINS",
+      "CSRF_TRUSTED_ORIGINS",
+      "EMAIL_* or provider config",
+      "USE_TLS_PROXY_HEADERS (if behind TLS-terminating proxy)"
+    ]
+  },
+  "verification": {
+    "npm_run_build": "pass",
+    "full_manual_e2e_backend_14_flows": "not_run",
+    "full_manual_e2e_frontend_9_checks": "not_run"
+  },
+  "safe_to_run_debug_disabled": {
+    "frontend_production_build": true,
+    "backend_when_env_production_and_debug_false": true,
+    "caveat": "Confirm deployed backend repo includes settings.py changes; run staging smoke tests before go-live."
+  }
+}

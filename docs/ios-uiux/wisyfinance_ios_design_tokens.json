@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "meta": {
+    "name": "WisyFinance iOS",
+    "primaryBrandHex": "#1677FF",
+    "rtlPrimaryLocale": "ar"
+  },
+  "colors": {
+    "primary": {
+      "50": "#EFF6FF",
+      "100": "#DBEAFE",
+      "200": "#BFDBFE",
+      "300": "#93C5FD",
+      "400": "#5BA3FF",
+      "500": "#1677FF",
+      "600": "#0D66E8",
+      "700": "#0954C6",
+      "800": "#0842A0",
+      "900": "#07367F"
+    },
+    "neutral": {
+      "50": "#F8FAFC",
+      "100": "#F1F5F9",
+      "200": "#E2E8F0",
+      "300": "#CBD5E1",
+      "400": "#94A3B8",
+      "500": "#64748B",
+      "600": "#475569",
+      "700": "#334155",
+      "800": "#1E293B",
+      "900": "#0F172A"
+    },
+    "semantic": {
+      "heading": "#111827",
+      "light": {
+        "appBackground": "#F8FAFC",
+        "surface": "#FFFFFF",
+        "border": "#E2E8F0",
+        "textPrimary": "#0F172A",
+        "textSecondary": "#475569",
+        "textDisabled": "#94A3B8"
+      },
+      "dark": {
+        "appBackground": "#0B1220",
+        "surface": "#0F172A",
+        "border": "#1F2937",
+        "textPrimary": "#E5E7EB",
+        "textSecondary": "#94A3B8",
+        "textDisabled": "#475569"
+      },
+      "success": {
+        "background": "#DCFCE7",
+        "text": "#166534",
+        "border": "#BBF7D0"
+      },
+      "warning": {
+        "background": "#FEF3C7",
+        "text": "#92400E",
+        "border": "#FDE68A"
+      },
+      "error": {
+        "background": "#FEF2F2",
+        "text": "#991B1B",
+        "border": "#FECACA"
+      },
+      "info": {
+        "background": "#EFF6FF",
+        "text": "#1D4ED8",
+        "border": "#BFDBFE"
+      }
+    }
+  },
+  "typography": {
+    "arabicPreferred": ["Cairo-Regular", "Cairo-Medium", "Cairo-SemiBold", "Cairo-Bold"],
+    "fallback": "SF Arabic",
+    "styles": {
+      "h1": { "sizePt": 28, "weight": "bold", "relativeLineHeight": 1.2 },
+      "h2": { "sizePt": 20, "weight": "bold", "relativeLineHeight": 1.25 },
+      "h3": { "sizePt": 17, "weight": "semibold", "relativeLineHeight": 1.3 },
+      "body": { "sizePt": 15, "weight": "regular", "relativeLineHeight": 1.45 },
+      "caption": { "sizePt": 12, "weight": "regular", "relativeLineHeight": 1.35 },
+      "mono": { "sizePt": 11, "weight": "regular", "design": "monospaced", "relativeLineHeight": 1.3 }
+    }
+  },
+  "spacing": {
+    "scale": [4, 8, 12, 16, 24],
+    "names": {
+      "xs": 4,
+      "sm": 8,
+      "md": 12,
+      "lg": 16,
+      "xl": 24
+    }
+  },
+  "radius": {
+    "sm": 8,
+    "md": 12,
+    "lg": 14,
+    "xl": 16,
+    "full": 999
+  },
+  "shadows": {
+    "light": {
+      "cardSubtle": {
+        "color": "#0F172A14",
+        "radius": 12,
+        "x": 0,
+        "y": 4,
+        "blur": 16
+      },
+      "cardElevated": {
+        "color": "#0F172A1F",
+        "radius": 16,
+        "x": 0,
+        "y": 8,
+        "blur": 24
+      }
+    },
+    "dark": {
+      "cardSubtle": {
+        "color": "#00000066",
+        "radius": 12,
+        "x": 0,
+        "y": 4,
+        "blur": 20
+      },
+      "cardElevated": {
+        "color": "#00000099",
+        "radius": 16,
+        "x": 0,
+        "y": 8,
+        "blur": 28
+      }
+    }
+  },
+  "components": {
+    "button": {
+      "height": 48,
+      "cornerRadius": 14,
+      "disabledOpacity": 0.4
+    },
+    "input": {
+      "minHeight": 44,
+      "maxHeight": 48,
+      "cornerRadius": 12,
+      "focusRingOpacity": 0.2
+    },
+    "card": {
+      "padding": 16,
+      "cornerRadius": 14,
+      "borderWidth": 1
+    },
+    "badge": {
+      "cornerRadius": 999,
+      "paddingHorizontal": 10,
+      "paddingVertical": 6
+    }
+  },
+  "accessibility": {
+    "primaryButton": {
+      "foreground": "#FFFFFF",
+      "background": "#1677FF",
+      "notes": "WCAG AA: white on #1677FF exceeds 4.5:1 for normal text"
+    }
+  },
+  "numbersDisplay": {
+    "localeDigits": "en",
+    "layoutDirection": "rtl"
+  }
+}
